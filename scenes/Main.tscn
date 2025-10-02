@@ -1,0 +1,42 @@
+[gd_scene load_steps=7 format=3 uid="uid://vs6mdljxnx2b"]
+
+[ext_resource type="Script" uid="uid://uy3rx2bc4b31" path="res://scripts/main.gd" id="1_rvslj"]
+[ext_resource type="PackedScene" uid="uid://bphdc1i55o528" path="res://scenes/Player.tscn" id="2_0bbpv"]
+[ext_resource type="PackedScene" uid="uid://b6cvioos1nt3w" path="res://scenes/GoodPastry.tscn" id="3_0bbpv"]
+[ext_resource type="PackedScene" uid="uid://dy7cxqdpxdadx" path="res://scenes/BadPastry.tscn" id="3_rarhs"]
+[ext_resource type="Texture2D" uid="uid://cmoyerh7xetvw" path="res://bakery.png" id="6_c01mt"]
+[ext_resource type="Texture2D" uid="uid://pms2uawwwf38" path="res://sprites/20_bagel.png" id="6_nxtc6"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_rvslj")
+
+[node name="Player" parent="." instance=ExtResource("2_0bbpv")]
+position = Vector2(-13, 417)
+
+[node name="GoodPastry" parent="." instance=ExtResource("3_0bbpv")]
+z_index = 1
+position = Vector2(247, 342)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="GoodPastry" index="0"]
+z_index = 1
+texture = ExtResource("6_nxtc6")
+
+[node name="BadPastry" parent="." instance=ExtResource("3_rarhs")]
+z_index = 1
+position = Vector2(168, 332)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="BadPastry" index="0"]
+z_index = 1
+
+[node name="Bakery" type="Sprite2D" parent="."]
+position = Vector2(576, 325)
+scale = Vector2(0.747396, 0.636719)
+texture = ExtResource("6_c01mt")
+
+[connection signal="body_entered" from="Player/CatchZone" to="." method="_on_catch_zone_body_entered"]
+
+[editable path="Player"]
+[editable path="GoodPastry"]
+[editable path="BadPastry"]

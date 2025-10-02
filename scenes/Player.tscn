@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3 uid="uid://bphdc1i55o528"]
+
+[ext_resource type="Texture2D" uid="uid://6i4b8kw671qa" path="res://sprites/tray.png" id="1_p0vlq"]
+[ext_resource type="Script" uid="uid://e2r6ldqax2s4" path="res://scripts/Player.gd" id="1_v6fml"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3li8b"]
+size = Vector2(1.29e+07, 7.9e+06)
+
+[node name="Player" type="Node2D"]
+position = Vector2(-1, 0)
+scale = Vector2(1e-05, 1e-05)
+script = ExtResource("1_v6fml")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(9.5e+06, 1.11e+07)
+scale = Vector2(19335.5, 23339.6)
+texture = ExtResource("1_p0vlq")
+script = ExtResource("1_v6fml")
+metadata/_edit_group_ = true
+
+[node name="CatchZone" type="Area2D" parent="."]
+collision_mask = 6
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CatchZone"]
+position = Vector2(9.65e+06, 1.405e+07)
+shape = SubResource("RectangleShape2D_3li8b")
+metadata/_edit_group_ = true
